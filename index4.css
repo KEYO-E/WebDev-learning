@@ -1,0 +1,67 @@
+body {
+    background: url(pexels-mattycphoto-1147124.jpg) no-repeat center center/ cover fixed;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    font-size: 30px;
+    width: 60%;
+    height: 250px;
+    background-color: white;
+    border-radius: 30px;
+    box-shadow: 0 0 3px;
+    
+
+}
+
+#timer {
+    width: 100%;
+    font-size: 72px;
+    text-align: center;
+    margin: 0px auto;
+    padding-top: 35px;
+
+}
+
+.buttons {
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    
+}
+
+button {
+   
+    margin: 0px 10px;
+    border: none;
+    padding: 0px 0px; /* IMPORTANT: This creates the size of the colored block */
+    border-radius: 5px;
+
+}
+button i{
+    font-size: 3rem;
+    width: 80px;
+    color: white;
+    border-radius: 10px;
+}
+
+#startStopBtn i.fa-play {
+    color: white; /* Green icon color */
+    background-color: #28a745;
+}
+
+/* Pause icon (when it's visible) - Orange/Yellow */
+/* NOTE: You need a slightly different selector here since the icon class changes */
+#pause { 
+    color: white; /* Orange/Yellow icon color */
+    background-color: yellow;
+}
+
+/* Reset icon - Red */
+#resetBtn i {
+    
+    background-color: #dc3545;
+}

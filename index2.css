@@ -1,0 +1,221 @@
+/* body {
+    background-image: url(Untitled.jpeg);
+    position: relative;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: cover;;
+}
+
+.container {
+    margin-top: 500px;
+    margin-left: 70px;
+  
+
+}
+
+#button {
+    background-color: transparent;
+    border: solid 2px white;
+    border-radius: 5px;
+    color: white;
+}
+
+#button:hover {
+    background-color: white;
+    color: black;
+    cursor: pointer;
+}
+
+#text {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: solid 2px rgb(0, 0, 0);
+    background-color: white;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px;
+    height: 100px;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 1.5rem;
+
+    animation-name: anime;
+    animation-duration: 4s;
+
+    animation-name: closeanime;
+    animation-duration: 4s;
+}
+
+#close {
+    font-size: 3rem;
+    color: red;
+    border: none;
+    background-color: transparent;
+   
+}
+#close:hover {
+    cursor: pointer;
+    color: rgb(59, 53, 53);
+    font-size: 3rem;
+}
+
+.message{
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+
+}
+
+@keyframes anime {
+    from {
+        top: -300px;
+        opacity: 0;
+
+    }
+
+
+    to {
+        top: 50%;
+        opacity: 1;
+    }
+}
+
+@keyframes closeanime {
+    from {
+        top: 50%;
+        opacity: 1;
+
+    }
+    to {
+        top: -300px;
+        opacity: 0;
+    }
+} */
+
+body {
+    background-image: url(Untitled.jpeg);
+    position: relative;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.container {
+    margin-top: 500px;
+    margin-left: 70px;
+}
+
+#button {
+    background-color: transparent;
+    border: solid 2px white;
+    border-radius: 5px;
+    color: white;
+    padding: 10px 20px; /* Added padding for better look */
+    cursor: pointer;
+}
+
+#button:hover {
+    background-color: white;
+    color: black;
+}
+
+/* ------------------------------------------------------------------- */
+/* The main container for the modal/message */
+.message {
+    /* Initially hidden by default */
+    display: none; 
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Added semi-transparent overlay */
+    z-index: 10; /* Use a higher z-index to ensure it is on top */
+}
+
+/* Class added by JS to make the message container visible */
+.show-message {
+    display: block;
+}
+
+/* ------------------------------------------------------------------- */
+/* The actual box content that animates */
+#text {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: solid 2px rgb(0, 0, 0);
+    background-color: white;
+    position: absolute;
+    /* Start position for the slide-in animation */
+    top: -300px; /* Initial hidden position */
+    left: 50%;
+    transform: translate(-50%, -50%); /* Half of transform is needed for centering */
+    width: 300px;
+    height: 100px;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 1.5rem;
+    opacity: 0; /* Start invisible */
+    
+    /* Removed conflicting animation properties here */
+}
+
+/* CLASS TO SLIDE THE BOX IN (APPLIED BY JAVASCRIPT) */
+.slide-in {
+    animation-name: anime;
+    animation-duration: 0.5s; /* Faster animation looks better */
+    animation-fill-mode: forwards; /* Keeps the element at the 'to' state */
+}
+
+/* CLASS TO SLIDE THE BOX OUT (APPLIED BY JAVASCRIPT) */
+.slide-out {
+    animation-name: closeanime;
+    animation-duration: 0.5s; /* Faster animation looks better */
+    animation-fill-mode: forwards; /* Keeps the element at the 'to' state */
+}
+/* ------------------------------------------------------------------- */
+
+#close {
+    font-size: 3rem;
+    color: red;
+    border: none;
+    background-color: transparent;
+}
+
+#close:hover {
+    cursor: pointer;
+    color: rgb(59, 53, 53);
+    font-size: 3rem;
+}
+
+
+/* Keyframes are kept mostly the same, but the duration is shorter in the classes */
+@keyframes anime {
+    from {
+        top: -300px;
+        opacity: 0;
+    }
+    to {
+        top: 50%; /* The final centered position */
+        opacity: 1;
+    }
+}
+
+@keyframes closeanime {
+    from {
+        top: 50%;
+        opacity: 1;
+    }
+    to {
+        top: -300px; /* Moves back off-screen */
+        opacity: 0;
+    }
+}

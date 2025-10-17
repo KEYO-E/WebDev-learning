@@ -1,0 +1,67 @@
+body {
+    background: url(pexels-pixabay-356079.jpg) no-repeat center fixed;
+    background-size: cover;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 65%;
+    background-color: aliceblue;
+    padding: 30px;
+    border-radius: 10px;
+
+ 
+}
+
+.container .header {
+    margin-bottom: 30px;
+    text-align: center;
+
+}
+
+
+.container .questions .question {
+    padding: 18px 0px;
+    font-size: 25px;
+    cursor: pointer;
+    border-bottom: 1px solid black;
+    position: relative;
+}
+
+.container .questions .question::after {
+    content: '+';
+    position: absolute;
+    right: -5px;
+}
+
+.container .questions .answer {
+    padding-top: 15px;
+    font-size: 18px;
+    line-height: 1.5;
+    width: 100%;
+    height: 0px;
+    overflow: hidden;
+    transition: .5s;
+
+}
+
+.container .questions .active + .answer {
+    height: 150px;
+    overflow: visible;
+    transition: .5s;
+}
+
+.container .questions .question.active {
+    font-size: 20px;
+    transition: .5s;
+
+
+}
+
+.container .questions .question.active::after {
+    content: '-';
+    transition: .5s;
+}
